@@ -1,0 +1,281 @@
+﻿<Page
+    x:Class="Harpocrates.OverviewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="OverviewPage"
+    d:DesignHeight="650"
+    d:DesignWidth="950"
+    Background="#121212"
+    Foreground="#F0F0F0"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- 1. Header (Identical typographic rhythm as other modules) -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock
+                    FontSize="22"
+                    FontWeight="SemiBold"
+                    Foreground="#FFFFFF"
+                    Text="SYSTEM OVERVIEW" />
+                <TextBlock
+                    Margin="0,4,0,0"
+                    FontSize="12"
+                    Foreground="#8A8A8A"
+                    Text="Operational status across the Harpocrates."
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- 2. Row 1: The 3 Operational Metric Cards -->
+            <Grid Grid.Row="1" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Metric 1: Cleaned Assets -->
+                <ui:Card Grid.Column="0" Padding="18,16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <TextBlock
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Foreground="#8E8E93"
+                                Text="PHOTOS SANITIZED" />
+                            <ui:SymbolIcon
+                                HorizontalAlignment="Right"
+                                FontSize="18"
+                                Foreground="#00D2FF"
+                                Symbol="ShieldCheckmark24" />
+                        </Grid>
+
+                        <TextBlock
+                            x:Name="PhotosCleanedCountText"
+                            Grid.Row="1"
+                            Margin="0,8,0,4"
+                            FontSize="32"
+                            FontWeight="Bold"
+                            Foreground="#00D2FF"
+                            Text="0" />
+
+                        <TextBlock
+                            Grid.Row="2"
+                            FontSize="11"
+                            Foreground="#718096"
+                            Text="EXIF metadata purged" />
+                    </Grid>
+                </ui:Card>
+
+                <!-- Metric 2: Encrypted Vault Files -->
+                <ui:Card Grid.Column="2" Padding="18,16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <TextBlock
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Foreground="#8E8E93"
+                                Text="VAULT CONTAINERS" />
+                            <ui:SymbolIcon
+                                HorizontalAlignment="Right"
+                                FontSize="18"
+                                Foreground="#B39DDB"
+                                Symbol="LockClosed24" />
+                        </Grid>
+
+                        <TextBlock
+                            x:Name="FilesLockedCountText"
+                            Grid.Row="1"
+                            Margin="0,8,0,4"
+                            FontSize="32"
+                            FontWeight="Bold"
+                            Foreground="#B39DDB"
+                            Text="0" />
+
+                        <TextBlock
+                            Grid.Row="2"
+                            FontSize="11"
+                            Foreground="#718096"
+                            Text="Encrypted Files" />
+                    </Grid>
+                </ui:Card>
+
+                <!-- Metric 3: Live File Interactions -->
+                <ui:Card Grid.Column="4" Padding="18,16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <TextBlock
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Foreground="#8E8E93"
+                                Text="EVENTS LOGGED" />
+                            <ui:SymbolIcon
+                                HorizontalAlignment="Right"
+                                FontSize="18"
+                                Foreground="#38A169"
+                                Symbol="Pulse24" />
+                        </Grid>
+
+                        <TextBlock
+                            x:Name="AlertsCountText"
+                            Grid.Row="1"
+                            Margin="0,8,0,4"
+                            FontSize="32"
+                            FontWeight="Bold"
+                            Foreground="#38A169"
+                            Text="0" />
+
+                        <TextBlock
+                            x:Name="AuditorTargetText"
+                            Grid.Row="2"
+                            FontSize="11"
+                            Foreground="#718096"
+                            Text="Auditor is currently idle"
+                            TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </ui:Card>
+            </Grid>
+
+            <!-- 3. Row 2: Master Authentication Banner Card -->
+            <ui:Card Grid.Row="2" Margin="0,0,0,20" Padding="18,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <ui:SymbolIcon FontSize="20" Foreground="#00D2FF" Symbol="Key24" />
+                            <TextBlock
+                                Margin="10,0,10,0"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Foreground="#FFFFFF"
+                                Text="Master Key Status" />
+
+                            <!-- Dynamic Status Pill -->
+                            <Border
+                                x:Name="KeyStatusBadge"
+                                Padding="8,2"
+                                VerticalAlignment="Center"
+                                Background="#162D22"
+                                BorderBrush="#34C759"
+                                BorderThickness="1"
+                                CornerRadius="4">
+                                <TextBlock
+                                    x:Name="KeyStatusText"
+                                    FontSize="10"
+                                    FontWeight="Bold"
+                                    Foreground="#34C759"
+                                    Text="ENABLED" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock
+                            x:Name="KeyDescriptionText"
+                            Margin="30,4,0,0"
+                            FontSize="12"
+                            Foreground="#8A8A8A"
+                            Text="Master credential protects configuration changes, file access, and suite shutdown." />
+                    </StackPanel>
+
+                    <ui:Button
+                        x:Name="ManagePasswordBtn"
+                        Grid.Column="1"
+                        Padding="16,10"
+                        VerticalAlignment="Center"
+                        Appearance="Secondary"
+                        Icon="{ui:SymbolIcon KeyReset24}"
+                        Content="Change Password"
+                        Click="ManagePasswordBtn_Click" />
+                </Grid>
+            </ui:Card>
+
+            <!-- 4. Row 3: Recent Activity Stream Card -->
+            <!-- 4. Row 3: Recent Activity Stream Card -->
+            <ui:Card Grid.Row="3" Padding="20,18">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Activity Card Header -->
+                    <Grid Grid.Row="0" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <ui:SymbolIcon FontSize="16" Foreground="#00D2FF" Symbol="History24" Margin="0,0,8,0" />
+                            <TextBlock
+                    FontSize="13"
+                    FontWeight="SemiBold"
+                    Foreground="#B0B0B0"
+                    Text="Recent Activity" />
+                        </StackPanel>
+
+                        <TextBlock
+                Grid.Column="1"
+                FontSize="11"
+                Foreground="#718096"
+                VerticalAlignment="Center"
+                Text="Session Feed" />
+                    </Grid>
+
+                    <!-- Activity Stream Container (Neutral dark-gray recessed surface) -->
+                    <Border
+            Grid.Row="1"
+            Background="#121215"
+            BorderBrush="#202026"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="14,10">
+                        <StackPanel x:Name="RecentActivityPanel">
+                            <TextBlock
+                    x:Name="EmptyActivityText"
+                    Padding="16"
+                    FontSize="12"
+                    Foreground="#5A5A65"
+                    HorizontalAlignment="Center"
+                    Text="No actions recorded in the current active session." />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ui:Card>
+
+        </Grid>
+    </ScrollViewer>
+</Page>

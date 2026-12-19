@@ -1,0 +1,269 @@
+﻿<Page
+    x:Class="Harpocrates.EncryptionPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Harpocrates"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="EncryptionPage"
+    d:DesignHeight="600"
+    d:DesignWidth="950"
+    Background="#121212"
+    mc:Ignorable="d">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock
+                FontSize="22"
+                FontWeight="SemiBold"
+                Foreground="#FFFFFF"
+                Text="FILE &amp; FOLDER ENCRYPTOR" />
+            <TextBlock
+                Margin="0,4,0,0"
+                FontSize="12"
+                Foreground="#8A8A8A"
+                Text="Authenticated AES-256 encryption for individual files or entire folders."
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Main Body: Drop Zone & Target Overview -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Interactive Drop & Target Card -->
+            <ui:CardAction
+                x:Name="DropZoneCard"
+                Grid.Column="0"
+                Margin="0,0,10,0"
+                Padding="20"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                AllowDrop="True"
+                Click="DropZoneCard_Click"
+                DragEnter="DropZone_DragEnter"
+                DragOver="DropZone_DragOver"
+                Drop="DropZone_Drop">
+                <Grid>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <ui:SymbolIcon
+                            x:Name="DropIcon"
+                            Filled="False"
+                            FontSize="48"
+                            Foreground="#00D2FF"
+                            Symbol="Folder24" />
+                        <TextBlock
+                            x:Name="TargetTitleText"
+                            Margin="0,14,0,0"
+                            HorizontalAlignment="Center"
+                            FontSize="16"
+                            FontWeight="Medium"
+                            Foreground="#FFFFFF"
+                            Text="Pick a File or a Folder" />
+                        <TextBlock
+                            x:Name="TargetSubtitleText"
+                            Margin="0,6,0,0"
+                            HorizontalAlignment="Center"
+                            FontSize="12"
+                            Foreground="#718096"
+                            Text="click to browse local filesystem"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap" />
+                        <StackPanel Margin="0,15,0,0" HorizontalAlignment="Center" Orientation="Horizontal">
+                            <ui:Button
+                                Margin="0,0,8,0"
+                                Content="Pick File"
+                                Icon="{ui:SymbolIcon Document24}"
+                                Click="PickFileButton_Click" />
+                            <ui:Button
+                                Content="Pick Folder"
+                                Icon="{ui:SymbolIcon FolderOpen24}"
+                                Click="PickFolderButton_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </ui:CardAction>
+
+            <!-- Details & Authentication Confirmation Card -->
+            <ui:Card
+                Grid.Column="1"
+                Margin="10,0,0,0"
+                Padding="20"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock
+                        Grid.Row="0"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Foreground="#FFFFFF"
+                        Text="Details" />
+
+                    <!-- Target Metadata Breakdown -->
+                    <StackPanel Grid.Row="1" Margin="0,16,0,0">
+                        <TextBlock FontSize="11" Foreground="#718096" Text="TARGET TYPE" />
+                        <TextBlock x:Name="TargetTypeLabel" FontSize="13" Foreground="#00D2FF" FontWeight="Medium" Text="None Selected" Margin="0,2,0,12" />
+
+                        <TextBlock FontSize="11" Foreground="#718096" Text="DETECTED OBJECTS" />
+                        <TextBlock x:Name="ObjectCountLabel" FontSize="13" Foreground="#E2E8F0" Text="0 items" Margin="0,2,0,12" />
+
+                        <TextBlock FontSize="11" Foreground="#718096" Text="RECOMMENDED ACTION" />
+                        <TextBlock x:Name="ActionRecommendationLabel" FontSize="13" Foreground="#38A169" FontWeight="Medium" Text="Awaiting Target..." Margin="0,2,0,0" />
+                    </StackPanel>
+
+                    <!-- Authentication Passphrase Prompt -->
+                    <StackPanel Grid.Row="2" VerticalAlignment="Bottom" Margin="0,0,0,10">
+                        <TextBlock
+                            FontSize="12"
+                            FontWeight="Medium"
+                            Foreground="#CBD5E0"
+                            Text="Verify Master Password" />
+                        <ui:PasswordBox
+                            x:Name="AuthPasswordBox"
+                            Margin="0,8,0,0"
+                            PasswordChar="●"
+                            PlaceholderText="Enter master password..."
+                            KeyDown="AuthPasswordBox_KeyDown" />
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+        </Grid>
+
+        <!-- Footer: Status and Execution Buttons -->
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock
+                x:Name="StatusLabel"
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                FontSize="12"
+                Foreground="#718096"
+                Text="Ready to load file or directory..."
+                TextWrapping="Wrap" />
+
+            <!-- Action Button Group -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <ui:Button
+                    x:Name="OpenLocationButton"
+                    Margin="0,0,10,0"
+                    Padding="16,12"
+                    Appearance="Secondary"
+                    Content="Open Location"
+                    FontSize="14"
+                    IsEnabled="False"
+                    Icon="{ui:SymbolIcon FolderOpen24}"
+                    Click="OpenLocationButton_Click" />
+
+                <ui:Button
+                    x:Name="DecryptButton"
+                    Margin="0,0,10,0"
+                    Padding="20,12"
+                    Appearance="Secondary"
+                    Content="Decrypt Target"
+                    FontSize="14"
+                    IsEnabled="False"
+                    Icon="{ui:SymbolIcon LockOpen24}"
+                    Click="DecryptButton_Click" />
+
+                <ui:Button
+                    x:Name="EncryptButton"
+                    Padding="20,12"
+                    Appearance="Primary"
+                    Content="Encrypt Target"
+                    FontSize="14"
+                    IsEnabled="False"
+                    Icon="{ui:SymbolIcon LockClosed24}"
+                    Click="EncryptButton_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Dark Progress & Abort Overlay (Matching SanitizerPage Style) -->
+        <Grid
+            x:Name="CryptoOverlay"
+            Grid.RowSpan="3"
+            Background="#E008080A"
+            Visibility="Collapsed">
+            <Border
+                Width="460"
+                Padding="28"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#18181D"
+                BorderBrush="#2B2B36"
+                BorderThickness="1"
+                CornerRadius="12">
+                <StackPanel>
+                    <TextBlock
+                        x:Name="CryptoOverlayTitle"
+                        FontSize="17"
+                        FontWeight="SemiBold"
+                        Foreground="#FFFFFF"
+                        Text="Cryptographic Operation in Progress" />
+                    <TextBlock
+                        x:Name="CryptoCurrentFileText"
+                        Margin="0,8,0,16"
+                        FontSize="12"
+                        Foreground="#8A8A8A"
+                        Text="Processing..."
+                        TextTrimming="CharacterEllipsis" />
+
+                    <ProgressBar
+                        x:Name="CryptoProgressBar"
+                        Height="8"
+                        Background="#26262E"
+                        Foreground="#00D2FF" />
+
+                    <Grid Margin="0,12,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            Grid.Column="0"
+                            FontSize="11"
+                            Foreground="#666666"
+                            Text="AES-256 Authenticated Stream Pipeline" />
+                        <TextBlock
+                            x:Name="CryptoCountText"
+                            Grid.Column="1"
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            Foreground="#00D2FF"
+                            Text="0 / 0" />
+                    </Grid>
+
+                    <!-- Abort Button -->
+                    <ui:Button
+                        x:Name="AbortCryptoButton"
+                        Appearance="Danger"
+                        HorizontalAlignment="Right"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        Content="Abort Operation"
+                        Click="AbortCryptoButton_Click" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+    </Grid>
+</Page>
